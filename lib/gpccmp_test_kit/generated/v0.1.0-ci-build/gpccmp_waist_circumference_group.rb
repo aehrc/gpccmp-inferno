@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'gpccmp_waist_circumference/gpccmp_waist_circumference_patient_code_search_test'
 require_relative 'gpccmp_waist_circumference/gpccmp_waist_circumference_patient_search_test'
 require_relative 'gpccmp_waist_circumference/gpccmp_waist_circumference_code_search_test'

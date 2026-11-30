@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'location/location_read_test'
 require_relative 'location/location_validation_test'
 require_relative 'location/location_must_support_test'

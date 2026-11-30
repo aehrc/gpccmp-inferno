@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'practitioner_role/practitioner_role_read_test'
 require_relative 'practitioner_role/practitioner_role_id_search_test'
 require_relative 'practitioner_role/practitioner_role_validation_test'

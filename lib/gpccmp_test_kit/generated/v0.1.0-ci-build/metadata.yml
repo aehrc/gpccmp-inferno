@@ -125,7 +125,7 @@
   :profile_url: https://gpccmp.csiro.au/ig/StructureDefinition/GPCCMPCondition
   :profile_name: GP CCMP Condition
   :profile_version: 0.1.0
-  :title: Condition GP CCMP
+  :title: GP CCMP Condition
   :short_description: Verify support for the server capabilities required by the GP
     CCMP Condition.
   :interactions:

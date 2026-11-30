@@ -2,6 +2,7 @@
 
 require 'base64'
 require 'inferno/dsl/oauth_credentials'
+require 'inferno_suite_generator/core/group_metadata'
 require 'inferno_suite_generator/utils/helpers'
 require 'inferno_suite_generator/utils/fhirpath_lab_message_linker'
 require 'inferno_suite_generator/utils/session_resource_endpoint'
@@ -11,7 +12,7 @@ require_relative '../../outer_groups/teardown'
 
 require_relative 'patient_group'
 require_relative 'allergy_intolerance_group'
-require_relative 'gpccmp_condition_group'
+require_relative 'condition_group'
 require_relative 'medication_statement_group'
 require_relative 'gpccmp_body_height_group'
 require_relative 'gpccmp_body_weight_group'
@@ -65,7 +66,7 @@ module GPCCMPTestKit
 
       def self.metadata
         @metadata ||= YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true)[:groups].map do |raw_metadata|
-          Generator::GroupMetadata.new(raw_metadata)
+          InfernoSuiteGenerator::Generator::GroupMetadata.new(raw_metadata)
         end
       end
 
@@ -139,7 +140,7 @@ module GPCCMPTestKit
 
         group from: :gpccmp_v010_ci_build_allergy_intolerance
 
-        group from: :gpccmp_v010_ci_build_gpccmp_condition
+        group from: :gpccmp_v010_ci_build_condition
 
         group from: :gpccmp_v010_ci_build_medication_statement
 
