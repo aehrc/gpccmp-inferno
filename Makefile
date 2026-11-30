@@ -39,14 +39,12 @@ build:
 	$(compose) build
 
 # Pull images, build, and migrate the database.
-setup:
+setup: build
 	$(compose) pull
-	build
 	$(ruby_db) bundle exec rake db:migrate
 
 # Build and start all services.
-run:
-	$(compose) build
+run: build
 	$(compose) up
 
 stop:
