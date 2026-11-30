@@ -33,12 +33,15 @@ endif
 generated_dir = lib/gpccmp_test_kit/generated/
 IG_REF ?=
 
-.PHONY: setup run stop down reset tests rubocop rubocop-fix generate regenerate clean_generated
+.PHONY: build setup run stop down reset tests rubocop rubocop-fix generate regenerate clean_generated
+
+build:
+	$(compose) build
 
 # Pull images, build, and migrate the database.
 setup:
 	$(compose) pull
-	$(compose) build
+	build
 	$(ruby_db) bundle exec rake db:migrate
 
 # Build and start all services.

@@ -27,6 +27,11 @@
   :names_not_must_support_or_mandatory: []
   :must_support_or_mandatory: true
 - :names:
+  - status
+  :expectation: MAY
+  :names_not_must_support_or_mandatory: []
+  :must_support_or_mandatory: true
+- :names:
   - questionnaire
   :expectation: MAY
   :names_not_must_support_or_mandatory: []
@@ -34,6 +39,13 @@
 - :expectation: SHALL
   :names:
   - patient
+  - questionnaire
+  :names_not_must_support_or_mandatory: []
+  :must_support_or_mandatory: true
+- :expectation: SHALL
+  :names:
+  - patient
+  - status
   - questionnaire
   :names_not_must_support_or_mandatory: []
   :must_support_or_mandatory: true
@@ -48,6 +60,20 @@
     :type: Reference
     :contains_multiple: false
     :target_resource: Patient
+  :status:
+    :paths:
+    - status
+    :full_paths:
+    - QuestionnaireResponse.status
+    :comparators: {}
+    :values:
+    - in-progress
+    - completed
+    - amended
+    - entered-in-error
+    - stopped
+    :type: code
+    :contains_multiple: false
   :questionnaire:
     :paths:
     - questionnaire
@@ -138,10 +164,14 @@
 :tests:
 - :id: gpccmp_v010_ci_build_questionnaire_response_patient_search_test
   :file_name: questionnaire_response_patient_search_test.rb
+- :id: gpccmp_v010_ci_build_questionnaire_response_status_search_test
+  :file_name: questionnaire_response_status_search_test.rb
 - :id: gpccmp_v010_ci_build_questionnaire_response_questionnaire_search_test
   :file_name: questionnaire_response_questionnaire_search_test.rb
 - :id: gpccmp_v010_ci_build_questionnaire_response_patient_questionnaire_search_test
   :file_name: questionnaire_response_patient_questionnaire_search_test.rb
+- :id: gpccmp_v010_ci_build_questionnaire_response_patient_status_questionnaire_search_test
+  :file_name: questionnaire_response_patient_status_questionnaire_search_test.rb
 - :id: gpccmp_v010_ci_build_questionnaire_response_read_test
   :file_name: questionnaire_response_read_test.rb
 - :id: gpccmp_v010_ci_build_questionnaire_response_validation_test
@@ -154,8 +184,6 @@
   :file_name: questionnaire_response_create_test.rb
 - :id: gpccmp_v010_ci_build_questionnaire_response_update_update_test
   :file_name: questionnaire_response_update_update_test.rb
-- :id: gpccmp_v010_ci_build_questionnaire_response_update_new_update_test
-  :file_name: questionnaire_response_new_update_update_test.rb
 :id: gpccmp_v010_ci_build_questionnaire_response
 :file_name: questionnaire_response_group.rb
 :delayed_references: []

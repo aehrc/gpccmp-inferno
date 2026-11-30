@@ -2,15 +2,16 @@
 
 require 'inferno_suite_generator/core/ig_demodata'
 require_relative 'questionnaire_response/questionnaire_response_patient_search_test'
+require_relative 'questionnaire_response/questionnaire_response_status_search_test'
 require_relative 'questionnaire_response/questionnaire_response_questionnaire_search_test'
 require_relative 'questionnaire_response/questionnaire_response_patient_questionnaire_search_test'
+require_relative 'questionnaire_response/questionnaire_response_patient_status_questionnaire_search_test'
 require_relative 'questionnaire_response/questionnaire_response_read_test'
 require_relative 'questionnaire_response/questionnaire_response_validation_test'
 require_relative 'questionnaire_response/questionnaire_response_must_support_test'
 require_relative 'questionnaire_response/questionnaire_response_reference_resolution_test'
 require_relative 'questionnaire_response/questionnaire_response_create_test'
 require_relative 'questionnaire_response/questionnaire_response_update_update_test'
-require_relative 'questionnaire_response/questionnaire_response_new_update_update_test'
 
 module GPCCMPTestKit
   module GPCCMPV010_CI_BUILD
@@ -32,6 +33,7 @@ with this resource. This sequence will perform searches with the
 following parameters:
 
 * patient + questionnaire
+* patient + status + questionnaire
 
 ### Search Parameters
 The first search uses the selected patient(s) from the prior launch sequence. Any subsequent searches will look for its parameter values from the results of the first search. For example, the `identifier` search in the patient sequence is performed by looking for an existing `Patient.identifier` from any of the resources returned in the `_id` search. If a value cannot be found this way, the search is skipped.
@@ -74,22 +76,20 @@ read succeeds.
       run_as_group
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'questionnaire_response', 'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'questionnaire_response', 'metadata.yml'), aliases: true))
       end
 
       test from: :gpccmp_v010_ci_build_questionnaire_response_patient_search_test
+      test from: :gpccmp_v010_ci_build_questionnaire_response_status_search_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_questionnaire_search_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_patient_questionnaire_search_test
+      test from: :gpccmp_v010_ci_build_questionnaire_response_patient_status_questionnaire_search_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_read_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_validation_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_must_support_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_reference_resolution_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_create_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_update_update_test
-      test from: :gpccmp_v010_ci_build_questionnaire_response_update_new_update_test
     end
   end
 end

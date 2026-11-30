@@ -15,14 +15,20 @@ module GPCCMPTestKit
         found previously for the following must support elements:
 
         * Condition.abatement[x]
+        * Condition.abatement[x]:abatementAge
         * Condition.abatement[x]:abatementDateTime
+        * Condition.abatement[x]:abatementPeriod
+        * Condition.abatement[x]:abatementRange
         * Condition.category
         * Condition.category:problemListCategory
         * Condition.clinicalStatus
         * Condition.code
         * Condition.note
         * Condition.onsetDateTime
+        * Condition.onset[x]:onsetAge
         * Condition.onset[x]:onsetDateTime
+        * Condition.onset[x]:onsetPeriod
+        * Condition.onset[x]:onsetRange
         * Condition.severity
         * Condition.subject
         * Condition.verificationStatus
@@ -35,10 +41,7 @@ module GPCCMPTestKit
       end
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true))
       end
 
       def scratch_resources

@@ -59,9 +59,9 @@
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
           version: 3.0.0
           concept:
-          - code: "Y"
+          - code: Y
             display: 'Yes'
-          - code: "N"
+          - code: N
             display: 'No'
           - code: NAV
             display: Pending
@@ -85,10 +85,10 @@
           valueUri: https://gpccmp.csiro.au/ig/CodeSystem/GPCCMPExpandedYesNoIndicatorSupplement|0.1.0
         contains:
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
-          code: "Y"
+          code: Y
           display: 'Yes'
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
-          code: "N"
+          code: N
           display: 'No'
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
           code: NAV
@@ -106,9 +106,9 @@
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
           version: 3.0.0
           concept:
-          - code: "Y"
+          - code: Y
             display: 'Yes'
-          - code: "N"
+          - code: N
             display: 'No'
       expansion:
         identifier: urn:uuid:65f54ac5-483f-4d55-a6eb-43c1588ba934
@@ -128,10 +128,10 @@
           valueUri: http://terminology.hl7.org/CodeSystem/v2-0532|3.0.0
         contains:
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
-          code: "Y"
+          code: Y
           display: 'Yes'
         - system: http://terminology.hl7.org/CodeSystem/v2-0532
-          code: "N"
+          code: N
           display: 'No'
     - resourceType: ValueSet
       id: pulse-rhythm-1
@@ -941,7 +941,7 @@
               operator: "="
               answerCoding:
                 system: http://terminology.hl7.org/CodeSystem/v2-0136
-                code: "Y"
+                code: Y
             repeats: false
           - linkId: patient-myagedcare-comment
             text: Comment
@@ -973,7 +973,7 @@
               operator: "="
               answerCoding:
                 system: http://terminology.hl7.org/CodeSystem/v2-0136
-                code: "Y"
+                code: Y
             repeats: false
           - linkId: patient-ndis-comment
             text: Comment
@@ -1294,7 +1294,7 @@
                 code: CP
             - valueCoding:
                 system: http://terminology.hl7.org/CodeSystem/v2-0131
-                code: "N"
+                code: N
           - extension:
             - url: http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-initialExpression
               valueExpression:
@@ -3732,16 +3732,12 @@
       profile:
       - https://gpccmp.csiro.au/ig/StructureDefinition/GPCCMPQuestionnaireResponse
     questionnaire: http://www.health.gov.au/assessments/GPChronicConditionManagementPlan|0.1.0
-    _questionnaire:
-      extension:
-      - url: http://hl7.org/fhir/StructureDefinition/display
-        valueString: GP Chronic Condition Management Plan
     status: in-progress
     subject:
       reference: Patient/foreman-caterina
       type: Patient
       display: Caterina FOREMAN
-    authored: '2026-05-25T14:50:52+10:00'
+    authored: '2026-08-17T11:36:59+10:00'
     author:
       reference: Practitioner/primary-peter
       type: Practitioner
@@ -3808,7 +3804,7 @@
             answer:
             - valueCoding:
                 system: http://terminology.hl7.org/CodeSystem/v2-0532
-                code: "N"
+                code: N
                 display: 'No'
         - linkId: patient-ndis
           text: National Disability Insurance Scheme
@@ -3818,7 +3814,7 @@
             answer:
             - valueCoding:
                 system: http://terminology.hl7.org/CodeSystem/v2-0532
-                code: "N"
+                code: N
                 display: 'No'
         - linkId: patient-medicare
           text: Medicare card number
@@ -3878,6 +3874,10 @@
         - linkId: patient-contacts
           text: Carers and key contacts
           item:
+          - linkId: patient-contacts-preferred
+            text: Preferred contact
+            answer:
+            - valueBoolean: true
           - linkId: patient-contacts-role
             text: Role
             answer:
@@ -3925,7 +3925,7 @@
         - linkId: practitioner-name
           text: Name
           answer:
-          - id: practitioner-name-calculatedExpression-8D3FBElCUrLv1_eC5UV27
+          - id: practitioner-name-calculatedExpression-fUYsm3tua-58Nat11-atp
             valueString: Peter Primary
         - linkId: practitioner-phone
           text: Phone
@@ -4247,8 +4247,8 @@
               - linkId: clinicaldetails-observations-maingrid-height-newresultdate
                 text: New result date
                 answer:
-                - id: clinicaldetails-observations-maingrid-height-newresultdate-calculatedExpression-xtMXwEIrATvoIiIBzaan0
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-maingrid-height-newresultdate-calculatedExpression-iXSGrbpZZ72TWdf7hfhZa
+                  valueDate: '2026-08-17'
             - linkId: clinicaldetails-observations-maingrid-weight
               text: Weight
               item:
@@ -4265,8 +4265,8 @@
               - linkId: clinicaldetails-observations-maingrid-weight-newresultdate
                 text: New result date
                 answer:
-                - id: clinicaldetails-observations-maingrid-weight-newresultdate-calculatedExpression-nIgP9dQYLCz42G-GvOZOQ
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-maingrid-weight-newresultdate-calculatedExpression-0j45-p5KlskDigOIhTBZy
+                  valueDate: '2026-08-17'
             - linkId: clinicaldetails-observations-maingrid-bmi
               text: BMI (calculated)
               item:
@@ -4276,7 +4276,7 @@
               - linkId: clinicaldetails-observations-maingrid-bmi-newresultvalue
                 text: New result
                 answer:
-                - id: clinicaldetails-observations-maingrid-bmi-newresultvalue-calculatedExpression-FY_-GLEI4pIod2c5bStCC
+                - id: clinicaldetails-observations-maingrid-bmi-newresultvalue-calculatedExpression-b9cln3WXN9du6QQOT-iza
                   valueDecimal: 27.6
             - linkId: clinicaldetails-observations-maingrid-waistcircumference
               text: Waist circumference
@@ -4294,8 +4294,8 @@
               - linkId: clinicaldetails-observations-maingrid-waistcircumference-newdate
                 text: New result date
                 answer:
-                - id: clinicaldetails-observations-maingrid-waistcircumference-newdate-calculatedExpression-Eiu7YYZCzG8sWG9-wfNAW
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-maingrid-waistcircumference-newdate-calculatedExpression-OhPSkVcJghlCw39S-xZEj
+                  valueDate: '2026-08-17'
             - linkId: clinicaldetails-observations-maingrid-pulserate
               text: Pulse rate
               item:
@@ -4312,8 +4312,8 @@
               - linkId: clinicaldetails-observations-maingrid-pulserate-newresultdate
                 text: New result date
                 answer:
-                - id: clinicaldetails-observations-maingrid-pulserate-newresultdate-calculatedExpression-34UvegIOIDUKnmkUrUZq8
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-maingrid-pulserate-newresultdate-calculatedExpression-zjP85zTBr6RRCz11nxYFq
+                  valueDate: '2026-08-17'
             - linkId: clinicaldetails-observations-maingrid-pulserhythm
               text: Pulse rhythm
               item:
@@ -4336,8 +4336,8 @@
               - linkId: clinicaldetails-observations-maingrid-pulserhythm-newresultdate
                 text: New result date
                 answer:
-                - id: clinicaldetails-observations-maingrid-pulserhythm-newresultdate-calculatedExpression-UWNBrqxvJKv6nvG1CeBjD
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-maingrid-pulserhythm-newresultdate-calculatedExpression-7qjYTWIJ0C1IxBh06ivNN
+                  valueDate: '2026-08-17'
             - linkId: clinicaldetails-observations-maingrid-oxygensaturation
               text: Oxygen saturation
               item:
@@ -4354,8 +4354,8 @@
               - linkId: clinicaldetails-observations-maingrid-oxygensaturation-newresultdate
                 text: New result date
                 answer:
-                - id: clinicaldetails-observations-maingrid-oxygensaturation-newresultdate-calculatedExpression-Gz6fyQXZnbuBhxR1MlKOL
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-maingrid-oxygensaturation-newresultdate-calculatedExpression-NnWeBq3fu4aRUXaR9KQAI
+                  valueDate: '2026-08-17'
           - linkId: clinicaldetails-observations-bpgrid
             text: Blood pressure
             item:
@@ -4382,8 +4382,8 @@
               - linkId: clinicaldetails-observations-bpgrid-bp-newresultdate
                 text: Date performed
                 answer:
-                - id: clinicaldetails-observations-bpgrid-bp-newresultdate-calculatedExpression-Y28BYlwCNoGPjqR8n-YyI
-                  valueDate: '2026-05-25'
+                - id: clinicaldetails-observations-bpgrid-bp-newresultdate-calculatedExpression-fuQBmY_mop4Ih5z-c_35H
+                  valueDate: '2026-08-17'
           - linkId: clinicaldetails-observations-substanceusegrid
             text: Substance use
             item:
@@ -4399,10 +4399,6 @@
               - linkId: clinicaldetails-observations-substanceusegrid-smokingstatus-lastresultdate
                 answer:
                 - valueDate: '2026-02-20'
-              - linkId: clinicaldetails-observations-substanceusegrid-smokingstatus-newresultdate
-                text: New status date
-                answer:
-                - id: clinicaldetails-observations-substanceusegrid-smokingstatus-newresultdate-calculatedExpression-ZASuZR1cTqqiPw8-IhRYE
               - linkId: clinicaldetails-observations-smokingstatusgrid-smokingstatus-newresultcomment
                 text: Comment
                 answer:
@@ -4419,10 +4415,6 @@
               - linkId: clinicaldetails-observations-substanceusegrid-alcoholstatus-lastresultdate
                 answer:
                 - valueDate: '2026-02-20'
-              - linkId: clinicaldetails-observations-substanceusegrid-alcoholstatus-newresultdate
-                text: New status date
-                answer:
-                - id: clinicaldetails-observations-substanceusegrid-alcoholstatus-newresultdate-calculatedExpression-IQbl4AX0YqnJo7DiwuVCr
               - linkId: clinicaldetails-observations-substanceusegrid-alcoholstatus-newresultcomment
                 text: Comment
                 answer:
