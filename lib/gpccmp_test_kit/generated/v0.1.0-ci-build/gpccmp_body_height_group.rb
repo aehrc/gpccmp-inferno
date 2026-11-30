@@ -64,6 +64,13 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP Body Height resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by patient + code and Must Support tests
+
+
       )
 
       id :gpccmp_v010_ci_build_gpccmp_body_height
@@ -73,11 +80,34 @@ read succeeds.
         @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'gpccmp_body_height', 'metadata.yml'), aliases: true))
       end
 
-      test from: :gpccmp_v010_ci_build_gpccmp_body_height_patient_code_search_test
+      test from: :gpccmp_v010_ci_build_gpccmp_body_height_patient_code_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query ObsBodyHeight**: searches Observation resources
+    - Request: Observation?code=8302-2&_sort=-date&patient={{%patient.id}}
+    - **clinicaldetails-observations-maingrid-height-lastresultvalue**: pre-fills the answer; reads value.value, status, value.system, value.code
+    - **clinicaldetails-observations-maingrid-height-lastresultdate**: pre-fills the answer; reads effective, status
+    - **clinicaldetails-observations-maingrid-bmi-lastresultvalue**: pre-fills the answer; reads value.value, status, value.system, value.code
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_body_height_patient_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_body_height_code_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_body_height_validation_test
-      test from: :gpccmp_v010_ci_build_gpccmp_body_height_must_support_test
+      test from: :gpccmp_v010_ci_build_gpccmp_body_height_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of Observation that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **clinicaldetails-observations-maingrid-height-lastresultvalue**, **clinicaldetails-observations-maingrid-bmi-lastresultvalue**: value: value, system, code; status
+  - **clinicaldetails-observations-maingrid-height-lastresultdate**: effective, status
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_body_height_reference_resolution_test
     end
   end

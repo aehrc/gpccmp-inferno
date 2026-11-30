@@ -64,6 +64,13 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP Oxygen Saturation resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by patient + code and Must Support tests
+
+
       )
 
       id :gpccmp_v010_ci_build_gpccmp_oxygen_saturation
@@ -73,11 +80,33 @@ read succeeds.
         @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'gpccmp_oxygen_saturation', 'metadata.yml'), aliases: true))
       end
 
-      test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_patient_code_search_test
+      test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_patient_code_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query ObsOxygenSaturation**: searches Observation resources
+    - Request: Observation?code=2708-6&_sort=-date&patient={{%patient.id}}
+    - **clinicaldetails-observations-maingrid-oxygensaturation-lastresultvalue**: pre-fills the answer; reads value.value, status, value.system, value.code
+    - **clinicaldetails-observations-maingrid-oxygensaturation-lastresultdate**: pre-fills the answer; reads effective, status
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_patient_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_code_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_validation_test
-      test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_must_support_test
+      test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of Observation that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **clinicaldetails-observations-maingrid-oxygensaturation-lastresultvalue**: value: value, system, code; status
+  - **clinicaldetails-observations-maingrid-oxygensaturation-lastresultdate**: effective, status
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_oxygen_saturation_reference_resolution_test
     end
   end

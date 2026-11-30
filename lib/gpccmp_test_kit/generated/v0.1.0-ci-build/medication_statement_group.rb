@@ -64,6 +64,20 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP MedicationStatement resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by patient + status and Must Support tests
+
+**Elements not checked**
+
+The profile neither marks these elements Must Support nor requires them, so no test checks that the server returns them.
+
+- **GP Chronic Condition Management Plan**
+  - **Medication**: contained, medication.reference
+
+
       )
 
       id :gpccmp_v010_ci_build_medication_statement
@@ -75,9 +89,30 @@ read succeeds.
 
       test from: :gpccmp_v010_ci_build_medication_statement_patient_search_test
       test from: :gpccmp_v010_ci_build_medication_statement_status_search_test
-      test from: :gpccmp_v010_ci_build_medication_statement_patient_status_search_test
+      test from: :gpccmp_v010_ci_build_medication_statement_patient_status_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query MedicationStatement**: searches MedicationStatement resources
+    - Request: MedicationStatement?patient={{%patient.id}}&status=active&_include=MedicationStatement:medication
+    - **Recorded medications**: sets the population context
+    - **Medication**: pre-fills the answer; reads contained \(not checked\), medication, medication.reference \(not checked\)
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_medication_statement_validation_test
-      test from: :gpccmp_v010_ci_build_medication_statement_must_support_test
+      test from: :gpccmp_v010_ci_build_medication_statement_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of MedicationStatement that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **Medication**: medication
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_medication_statement_reference_resolution_test
     end
   end

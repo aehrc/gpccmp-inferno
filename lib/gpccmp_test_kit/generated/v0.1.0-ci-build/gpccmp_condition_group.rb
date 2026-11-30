@@ -64,6 +64,20 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP Condition resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by patient + category test
+
+**Elements not checked**
+
+The profile neither marks these elements Must Support nor requires them, so no test checks that the server returns them.
+
+- **GP Chronic Condition Management Plan**
+  - **Recorded problems/diagnoses**: verificationStatus.coding.code
+
+
       )
 
       id :gpccmp_v010_ci_build_gpccmp_condition
@@ -73,7 +87,18 @@ read succeeds.
         @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'gpccmp_condition', 'metadata.yml'), aliases: true))
       end
 
-      test from: :gpccmp_v010_ci_build_gpccmp_condition_patient_category_search_test
+      test from: :gpccmp_v010_ci_build_gpccmp_condition_patient_category_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query Condition**: searches Condition resources
+    - Request: Condition?patient={{%patient.id}}&category=http://terminology.hl7.org/CodeSystem/condition-category|problem-list-item
+    - **Recorded problems/diagnoses**: sets the population context; reads verificationStatus.coding \(not checked\), verificationStatus.coding.code \(not checked\)
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_condition_patient_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_condition_category_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_condition_validation_test
