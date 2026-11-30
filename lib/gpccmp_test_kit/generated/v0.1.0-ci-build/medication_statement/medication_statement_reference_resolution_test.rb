@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/test_modules/reference_resolution_test'
+require 'inferno_suite_generator/core/group_metadata'
 
 module GPCCMPTestKit
   module GPCCMPV010_CI_BUILD
@@ -29,10 +30,7 @@ module GPCCMPTestKit
       end
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true))
       end
 
       def scratch_resources
@@ -40,7 +38,11 @@ module GPCCMPTestKit
       end
 
       run do
-        perform_reference_resolution_test(scratch_resources[:all], {})
+        perform_reference_resolution_test(
+          scratch_resources[:all],
+          {},
+          %w[Encounter Location Medication Patient Practitioner PractitionerRole QuestionnaireResponse]
+        )
       end
     end
   end

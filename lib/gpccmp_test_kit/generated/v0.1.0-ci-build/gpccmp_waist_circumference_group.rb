@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'gpccmp_waist_circumference/gpccmp_waist_circumference_patient_code_search_test'
 require_relative 'gpccmp_waist_circumference/gpccmp_waist_circumference_patient_search_test'
 require_relative 'gpccmp_waist_circumference/gpccmp_waist_circumference_code_search_test'
@@ -64,23 +65,49 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP Waist Circumference resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by patient + code and Must Support tests
+
+
       )
 
       id :gpccmp_v010_ci_build_gpccmp_waist_circumference
       run_as_group
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'gpccmp_waist_circumference', 'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'gpccmp_waist_circumference', 'metadata.yml'), aliases: true))
       end
 
-      test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_patient_code_search_test
+      test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_patient_code_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query ObsWaistCircumference**: searches Observation resources
+    - Request: Observation?code=8280-0&_sort=-date&patient={{%patient.id}}
+    - **clinicaldetails-observations-maingrid-waistcircumference-lastresultvalue**: pre-fills the answer; reads value.value, status, value.system, value.code
+    - **clinicaldetails-observations-maingrid-waistcircumference-lastresultdate**: pre-fills the answer; reads effective, status
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_patient_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_code_search_test
       test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_validation_test
-      test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_must_support_test
+      test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of Observation that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **clinicaldetails-observations-maingrid-waistcircumference-lastresultvalue**: value: value, system, code; status
+  - **clinicaldetails-observations-maingrid-waistcircumference-lastresultdate**: effective, status
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_gpccmp_waist_circumference_reference_resolution_test
     end
   end

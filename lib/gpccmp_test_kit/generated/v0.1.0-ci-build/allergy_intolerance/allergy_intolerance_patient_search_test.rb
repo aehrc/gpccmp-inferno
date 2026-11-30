@@ -55,10 +55,7 @@ requirement of GPCCMP v0.1.0-ci-build.
       end
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true))
       end
 
       def scratch_resources

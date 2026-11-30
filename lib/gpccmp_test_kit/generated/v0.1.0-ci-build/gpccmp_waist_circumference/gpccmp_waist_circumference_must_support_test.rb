@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/test_modules/must_support_test'
+require 'inferno_suite_generator/core/group_metadata'
 
 module GPCCMPTestKit
   module GPCCMPV010_CI_BUILD
@@ -30,10 +31,20 @@ module GPCCMPTestKit
         * Observation.status
         * Observation.subject
         * Observation.value[x]
+        * Observation.value[x]:valueBoolean
+        * Observation.value[x]:valueCodeableConcept
+        * Observation.value[x]:valueDateTime
+        * Observation.value[x]:valueInteger
+        * Observation.value[x]:valuePeriod
         * Observation.value[x]:valueQuantity
         * Observation.value[x]:valueQuantity.code
         * Observation.value[x]:valueQuantity.system
         * Observation.value[x]:valueQuantity.value
+        * Observation.value[x]:valueRange
+        * Observation.value[x]:valueRatio
+        * Observation.value[x]:valueSampledData
+        * Observation.value[x]:valueString
+        * Observation.value[x]:valueTime
       )
 
       id :gpccmp_v010_ci_build_gpccmp_waist_circumference_must_support_test
@@ -43,10 +54,7 @@ module GPCCMPTestKit
       end
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true))
       end
 
       def scratch_resources

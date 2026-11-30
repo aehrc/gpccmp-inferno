@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'practitioner/practitioner_read_test'
 require_relative 'practitioner/practitioner_validation_test'
 require_relative 'practitioner/practitioner_must_support_test'
@@ -43,21 +44,51 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP Practitioner resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the read and Must Support tests
+
+**Elements not checked**
+
+The profile neither marks these elements Must Support nor requires them, so no test checks that the server returns them.
+
+- **GP Chronic Condition Management Plan**
+  - **Name**: name: use, text
+
+
       )
 
       id :gpccmp_v010_ci_build_practitioner
       run_as_group
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__, 'practitioner',
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'practitioner', 'metadata.yml'), aliases: true))
       end
 
-      test from: :gpccmp_v010_ci_build_practitioner_read_test
+      test from: :gpccmp_v010_ci_build_practitioner_read_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG read Practitioner resources as this test does: by id, or as the resource a form is opened for. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Launch context user**: the Practitioner the form is opened for
+    - **Name**: calculates the answer; reads name, name.use \(not checked\), name.given, name.family, name.text \(not checked\)
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_practitioner_validation_test
-      test from: :gpccmp_v010_ci_build_practitioner_must_support_test
+      test from: :gpccmp_v010_ci_build_practitioner_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of Practitioner that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **Name**: name: given, family
+        )].compact.map(&:strip).join("\n\n")
+      end
     end
   end
 end

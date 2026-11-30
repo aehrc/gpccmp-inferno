@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/test_modules/update_test'
+require 'inferno_suite_generator/core/group_metadata'
 require 'inferno_suite_generator/utils/references_keeper'
 
 module GPCCMPTestKit
@@ -24,10 +25,7 @@ module GPCCMPTestKit
       end
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true))
       end
 
       def references_keeper

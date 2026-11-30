@@ -1,16 +1,18 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'questionnaire_response/questionnaire_response_patient_search_test'
+require_relative 'questionnaire_response/questionnaire_response_status_search_test'
 require_relative 'questionnaire_response/questionnaire_response_questionnaire_search_test'
 require_relative 'questionnaire_response/questionnaire_response_patient_questionnaire_search_test'
+require_relative 'questionnaire_response/questionnaire_response_patient_status_questionnaire_search_test'
 require_relative 'questionnaire_response/questionnaire_response_read_test'
 require_relative 'questionnaire_response/questionnaire_response_validation_test'
 require_relative 'questionnaire_response/questionnaire_response_must_support_test'
 require_relative 'questionnaire_response/questionnaire_response_reference_resolution_test'
 require_relative 'questionnaire_response/questionnaire_response_create_test'
 require_relative 'questionnaire_response/questionnaire_response_update_update_test'
-require_relative 'questionnaire_response/questionnaire_response_new_update_update_test'
 
 module GPCCMPTestKit
   module GPCCMPV010_CI_BUILD
@@ -32,6 +34,7 @@ with this resource. This sequence will perform searches with the
 following parameters:
 
 * patient + questionnaire
+* patient + status + questionnaire
 
 ### Search Parameters
 The first search uses the selected patient(s) from the prior launch sequence. Any subsequent searches will look for its parameter values from the results of the first search. For example, the `identifier` search in the patient sequence is performed by looking for an existing `Patient.identifier` from any of the resources returned in the `_id` search. If a value cannot be found this way, the search is skipped.
@@ -68,28 +71,66 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP QuestionnaireResponse resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by patient + questionnaire, search by patient + status + questionnaire and Must Support tests
+
+
       )
 
       id :gpccmp_v010_ci_build_questionnaire_response
       run_as_group
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'questionnaire_response', 'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'questionnaire_response', 'metadata.yml'), aliases: true))
       end
 
       test from: :gpccmp_v010_ci_build_questionnaire_response_patient_search_test
+      test from: :gpccmp_v010_ci_build_questionnaire_response_status_search_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_questionnaire_search_test
-      test from: :gpccmp_v010_ci_build_questionnaire_response_patient_questionnaire_search_test
+      test from: :gpccmp_v010_ci_build_questionnaire_response_patient_questionnaire_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query GPCCMPLatest**: searches QuestionnaireResponse resources
+    - Request: QuestionnaireResponse?questionnaire=http://www.health.gov.au/assessments/GPChronicConditionManagementPlan&_count=1&_sort=-authored&patient={{%patient.id}}
+    - **Incomplete draft plan already exists?**: pre-fills the answer; reads status
+        )].compact.map(&:strip).join("\n\n")
+      end
+      test from: :gpccmp_v010_ci_build_questionnaire_response_patient_status_questionnaire_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query GPCCMPLatestCompletedAmended**: searches QuestionnaireResponse resources
+    - Request: QuestionnaireResponse?questionnaire=http://www.health.gov.au/assessments/GPChronicConditionManagementPlan&status=completed,amended&_count=1&_sort=-authored&patient={{%patient.id}}
+    - **New plan or a review of an existing plan?**: pre-fills the answer; reads authored
+    - **Date of most recent plan or review**: pre-fills the answer; reads authored
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_questionnaire_response_read_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_validation_test
-      test from: :gpccmp_v010_ci_build_questionnaire_response_must_support_test
+      test from: :gpccmp_v010_ci_build_questionnaire_response_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of QuestionnaireResponse that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **Incomplete draft plan already exists?**: status
+  - **New plan or a review of an existing plan?**, **Date of most recent plan or review**: authored
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_questionnaire_response_reference_resolution_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_create_test
       test from: :gpccmp_v010_ci_build_questionnaire_response_update_update_test
-      test from: :gpccmp_v010_ci_build_questionnaire_response_update_new_update_test
     end
   end
 end

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'inferno_suite_generator/core/ig_demodata'
+require 'inferno_suite_generator/core/group_metadata'
 require_relative 'practitioner_role/practitioner_role_read_test'
 require_relative 'practitioner_role/practitioner_role_id_search_test'
 require_relative 'practitioner_role/practitioner_role_validation_test'
@@ -45,22 +46,65 @@ At least one instance of each external reference in elements marked as
 The test will attempt to read each reference found and will fail if no
 read succeeds.
 
+**Used in questionnaires**
+
+These questionnaires in the IG read or create GP CCMP PractitionerRole resources. The tests that make the same requests list the form items that depend on them.
+
+- **GP Chronic Condition Management Plan**: see the search by _id, read and Must Support tests
+
+**Elements not checked**
+
+The profile neither marks these elements Must Support nor requires them, so no test checks that the server returns them.
+
+- **GP Chronic Condition Management Plan**
+  - **Medicare provider number**: identifier: value, system
+
+
       )
 
       id :gpccmp_v010_ci_build_practitioner_role
       run_as_group
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__, 'practitioner_role',
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'practitioner_role', 'metadata.yml'), aliases: true))
       end
 
-      test from: :gpccmp_v010_ci_build_practitioner_role_read_test
-      test from: :gpccmp_v010_ci_build_practitioner_role__id_search_test
+      test from: :gpccmp_v010_ci_build_practitioner_role_read_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG read PractitionerRole resources as this test does: by id, or as the resource a form is opened for. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Launch context gpccmppractitionerrole**: the PractitionerRole the form is opened for
+    - **Phone**: calculates the answer; reads telecom.value, telecom.system
+    - **Email**: calculates the answer; reads telecom.value, telecom.system
+    - **Medicare provider number**: calculates the answer; reads identifier.value \(not checked\), identifier.system \(not checked\)
+        )].compact.map(&:strip).join("\n\n")
+      end
+      test from: :gpccmp_v010_ci_build_practitioner_role__id_search_test do
+        description [description, %(
+**Used in questionnaires**
+
+These questionnaires in the IG make this search. A form can pre-fill an item only if the server returns the elements the item reads. Elements marked \(not checked\) are neither Must Support nor required by the profile, so this group's tests do not check them.
+
+- **GP Chronic Condition Management Plan**
+  - **Query PractitionerRoleLocation**: searches PractitionerRole resources
+    - Request: PractitionerRole?_id={{%gpccmppractitionerrole.id}}&_include=PractitionerRole:location
+    - No item reads its results; it fetches PractitionerRole:location through _include
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_practitioner_role_validation_test
-      test from: :gpccmp_v010_ci_build_practitioner_role_must_support_test
+      test from: :gpccmp_v010_ci_build_practitioner_role_must_support_test do
+        description [description, %(
+**Used in questionnaires**
+
+Items in these questionnaires read elements of PractitionerRole that this group's tests check. A form can pre-fill an item only if the server returns the elements the item reads.
+
+- **GP Chronic Condition Management Plan**
+  - **Phone**, **Email**: telecom: value, system
+        )].compact.map(&:strip).join("\n\n")
+      end
       test from: :gpccmp_v010_ci_build_practitioner_role_reference_resolution_test
     end
   end

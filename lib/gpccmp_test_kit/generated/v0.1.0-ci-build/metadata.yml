@@ -125,7 +125,7 @@
   :profile_url: https://gpccmp.csiro.au/ig/StructureDefinition/GPCCMPCondition
   :profile_name: GP CCMP Condition
   :profile_version: 0.1.0
-  :title: Condition GP CCMP
+  :title: GP CCMP Condition
   :short_description: Verify support for the server capabilities required by the GP
     CCMP Condition.
   :interactions:
@@ -184,12 +184,48 @@
       :discriminator:
         :type: type
         :code: DateTime
+    - :slice_id: Condition.onset[x]:onsetAge
+      :slice_name: onsetAge
+      :path: onset[x]
+      :discriminator:
+        :type: type
+        :code: Age
+    - :slice_id: Condition.onset[x]:onsetPeriod
+      :slice_name: onsetPeriod
+      :path: onset[x]
+      :discriminator:
+        :type: type
+        :code: Period
+    - :slice_id: Condition.onset[x]:onsetRange
+      :slice_name: onsetRange
+      :path: onset[x]
+      :discriminator:
+        :type: type
+        :code: Range
     - :slice_id: Condition.abatement[x]:abatementDateTime
       :slice_name: abatementDateTime
       :path: abatement[x]
       :discriminator:
         :type: type
         :code: DateTime
+    - :slice_id: Condition.abatement[x]:abatementAge
+      :slice_name: abatementAge
+      :path: abatement[x]
+      :discriminator:
+        :type: type
+        :code: Age
+    - :slice_id: Condition.abatement[x]:abatementPeriod
+      :slice_name: abatementPeriod
+      :path: abatement[x]
+      :discriminator:
+        :type: type
+        :code: Period
+    - :slice_id: Condition.abatement[x]:abatementRange
+      :slice_name: abatementRange
+      :path: abatement[x]
+      :discriminator:
+        :type: type
+        :code: Range
     - :slice_id: Condition.category:problemListCategory
       :slice_name: problemListCategory
       :path: category
@@ -1098,6 +1134,66 @@
       :discriminator:
         :type: type
         :code: Quantity
+    - :slice_id: Observation.value[x]:valueCodeableConcept
+      :slice_name: valueCodeableConcept
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: CodeableConcept
+    - :slice_id: Observation.value[x]:valueString
+      :slice_name: valueString
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: String
+    - :slice_id: Observation.value[x]:valueBoolean
+      :slice_name: valueBoolean
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Boolean
+    - :slice_id: Observation.value[x]:valueInteger
+      :slice_name: valueInteger
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Integer
+    - :slice_id: Observation.value[x]:valueRange
+      :slice_name: valueRange
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Range
+    - :slice_id: Observation.value[x]:valueRatio
+      :slice_name: valueRatio
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Ratio
+    - :slice_id: Observation.value[x]:valueSampledData
+      :slice_name: valueSampledData
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: SampledData
+    - :slice_id: Observation.value[x]:valueTime
+      :slice_name: valueTime
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Time
+    - :slice_id: Observation.value[x]:valueDateTime
+      :slice_name: valueDateTime
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: DateTime
+    - :slice_id: Observation.value[x]:valuePeriod
+      :slice_name: valuePeriod
+      :path: value[x]
+      :discriminator:
+        :type: type
+        :code: Period
     - :slice_id: Observation.category:VSCat
       :slice_name: VSCat
       :path: category
@@ -2605,6 +2701,11 @@
     :names_not_must_support_or_mandatory: []
     :must_support_or_mandatory: true
   - :names:
+    - status
+    :expectation: MAY
+    :names_not_must_support_or_mandatory: []
+    :must_support_or_mandatory: true
+  - :names:
     - questionnaire
     :expectation: MAY
     :names_not_must_support_or_mandatory: []
@@ -2612,6 +2713,13 @@
   - :expectation: SHALL
     :names:
     - patient
+    - questionnaire
+    :names_not_must_support_or_mandatory: []
+    :must_support_or_mandatory: true
+  - :expectation: SHALL
+    :names:
+    - patient
+    - status
     - questionnaire
     :names_not_must_support_or_mandatory: []
     :must_support_or_mandatory: true
@@ -2626,6 +2734,20 @@
       :type: Reference
       :contains_multiple: false
       :target_resource: Patient
+    :status:
+      :paths:
+      - status
+      :full_paths:
+      - QuestionnaireResponse.status
+      :comparators: {}
+      :values:
+      - in-progress
+      - completed
+      - amended
+      - entered-in-error
+      - stopped
+      :type: code
+      :contains_multiple: false
     :questionnaire:
       :paths:
       - questionnaire

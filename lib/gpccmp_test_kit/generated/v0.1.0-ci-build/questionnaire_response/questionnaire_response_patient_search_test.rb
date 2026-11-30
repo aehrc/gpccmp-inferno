@@ -51,16 +51,14 @@ requirement of GPCCMP v0.1.0-ci-build.
           first_search: true,
           resource_type: 'QuestionnaireResponse',
           search_param_names: ['patient'],
+          possible_status_search: true,
           test_reference_variants: true,
           test_post_search: true
         )
       end
 
       def self.metadata
-        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(
-                                                                            File.join(__dir__,
-                                                                                      'metadata.yml'), aliases: true
-                                                                          ))
+        @metadata ||= InfernoSuiteGenerator::Generator::GroupMetadata.new(YAML.load_file(File.join(__dir__, 'metadata.yml'), aliases: true))
       end
 
       def scratch_resources

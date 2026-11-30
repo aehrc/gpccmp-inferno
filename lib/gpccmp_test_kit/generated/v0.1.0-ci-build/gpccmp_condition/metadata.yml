@@ -66,12 +66,48 @@
     :discriminator:
       :type: type
       :code: DateTime
+  - :slice_id: Condition.onset[x]:onsetAge
+    :slice_name: onsetAge
+    :path: onset[x]
+    :discriminator:
+      :type: type
+      :code: Age
+  - :slice_id: Condition.onset[x]:onsetPeriod
+    :slice_name: onsetPeriod
+    :path: onset[x]
+    :discriminator:
+      :type: type
+      :code: Period
+  - :slice_id: Condition.onset[x]:onsetRange
+    :slice_name: onsetRange
+    :path: onset[x]
+    :discriminator:
+      :type: type
+      :code: Range
   - :slice_id: Condition.abatement[x]:abatementDateTime
     :slice_name: abatementDateTime
     :path: abatement[x]
     :discriminator:
       :type: type
       :code: DateTime
+  - :slice_id: Condition.abatement[x]:abatementAge
+    :slice_name: abatementAge
+    :path: abatement[x]
+    :discriminator:
+      :type: type
+      :code: Age
+  - :slice_id: Condition.abatement[x]:abatementPeriod
+    :slice_name: abatementPeriod
+    :path: abatement[x]
+    :discriminator:
+      :type: type
+      :code: Period
+  - :slice_id: Condition.abatement[x]:abatementRange
+    :slice_name: abatementRange
+    :path: abatement[x]
+    :discriminator:
+      :type: type
+      :code: Range
   - :slice_id: Condition.category:problemListCategory
     :slice_name: problemListCategory
     :path: category

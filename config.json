@@ -50,6 +50,7 @@
   },
   "configs": {
     "generic": {
+      "questionnaire_usage_tracing": true,
       "expectation": [
         "SHALL",
         "SHOULD",
